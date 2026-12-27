@@ -3,19 +3,15 @@ class Solution:
         hashmap = {}
         final = []
 
-        for string in strs:
-            arr = [0] * 26
-
-            for char in string:
-                idx = ord(char) - ord('a')
-                arr[idx] += 1
+        for val in strs:
+            sort_word = sorted(val)
+            match_word = "".join(sort_word)
+            if (match_word not in hashmap):
+                hashmap[match_word] = []
             
-            if (str(arr) not in hashmap):
-                hashmap[str(arr)] = []
-            
-            hashmap[str(arr)].append(string)
+            hashmap[match_word].append(val)
         
-        for value in hashmap.values():
-            final.append(value)
+        for v in hashmap.values():
+            final.append(v)
         
         return final
