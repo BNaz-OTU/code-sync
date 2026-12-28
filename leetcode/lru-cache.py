@@ -1,9 +1,10 @@
-class LinkList_DD:
-    def __init__(self, key=None, val=None, prev=None, nxt=None):
+class Dll_Node:
+    
+    def __init__(self, key, value, prev=None, nxt=None):
+        self.key = key
+        self.value = value
         self.prev = prev
         self.nxt = nxt
-        self.key = key
-        self.val = val
 
 class LRUCache:
 
@@ -11,62 +12,55 @@ class LRUCache:
         self.capacity = capacity
         self.hashmap = {}
 
-        self.left = LinkList_DD()
-        self.right = LinkList_DD()
+        self.leastNode = Dll_Node(0, 0)
+        self.mostNode = Dll_Node(0, 0)
 
-        self.left.nxt = self.right
-        self.right.prev = self.left
-
-    def remove(self, key):
-        node = self.hashmap[key]
-
-        # Grab next and prev nodes
-        prev, nxt = node.prev, node.nxt
-
-        # Disconnect from node
-        prev.nxt = nxt
-        nxt.prev = prev
-
-        # Remove from the hashmap
-        del self.hashmap[key]
-    
-    def insert(self, key, value):
-        self.hashmap[key] = LinkList_DD(key, value)
-
-        # Grab neighbor nodes
-        nxt, prev = self.right, self.right.prev
-
-        # Connect new node
-        node = self.hashmap[key]
-        node.nxt = nxt
-        node.prev = prev
-
-        # Connect to new node
-        nxt.prev = node
-        prev.nxt = node
-
+        self.leastNode.nxt = self.mostNode
+        self.mostNode.prev = self.leastNode
+        
 
     def get(self, key: int) -> int:
-        if (key not in self.hashmap):
+        # print(self.hashmap)
+
+        if key not in self.hashmap:
+            # print("helo")
             return -1
         
-        value = self.hashmap[key].val
-
+        value = self.hashmap[key].value
         self.remove(key)
         self.insert(key, value)
 
         return value
-        
 
     def put(self, key: int, value: int) -> None:
         if key in self.hashmap:
-            self.remove(key)
-        
-        if (len(self.hashmap) >= self.capacity):
-            lru = self.left.nxt
-            self.remove(lru.key)
+            self.remove(key)          
 
         self.insert(key, value)
+        
+        if len(self.hashmap) > self.capacity:
+            last_node = self.leastNode.nxt.key
+            self.remove(last_node)
+
+    def insert(self, key, value):
+        node = Dll_Node(key, value)
+        prevNode = self.mostNode.prev
+
+        prevNode.nxt, node.prev = node, prevNode
+        self.mostNode.prev, node.nxt = node, self.mostNode
+
+        self.hashmap[key] = node
+
+    def remove(self, key):
+        dead_node = self.hashmap[key]
+
+        dead_node.prev.nxt = dead_node.nxt
+        dead_node.nxt.prev = dead_node.prev
+
+        del self.hashmap[key]
+
+
+        
 
 
 # Your LRUCache object will be instantiated and called as such:
