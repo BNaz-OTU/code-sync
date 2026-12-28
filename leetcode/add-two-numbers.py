@@ -6,26 +6,27 @@
 class Solution:
     def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
         carry = 0
-        dummyNode = ListNode()
-        head2 = dummyNode
+
+        head = ListNode()
+        dummyNode = head
 
         while l1 or l2 or carry:
-            op1, op2 = 0, 0
+            l1Val, l2Val = 0, 0
 
-            if (l1 is not None):
-                op1 = l1.val
+            if l1:
+                l1Val = l1.val
                 l1 = l1.next
             
-            if (l2 is not None):
-                op2 = l2.val
+            if l2:
+                l2Val = l2.val
                 l2 = l2.next
             
-            total = op1 + op2 + carry
+            total = carry + l1Val + l2Val
             carry = total // 10
             num = total % 10
 
             node = ListNode(num)
-            dummyNode.next = node
-            dummyNode = dummyNode.next
+            head.next = node
+            head = head.next
         
-        return head2.next
+        return dummyNode.next
