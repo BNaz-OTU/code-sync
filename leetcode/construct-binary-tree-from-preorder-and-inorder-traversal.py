@@ -5,10 +5,10 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
-        if (len(preorder) == 0 and len(inorder) == 0):
+    def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
+        if (len(preorder) == 0 or len(inorder) == 0):
             return
-
+        
         node = TreeNode(preorder[0])
         mid = inorder.index(preorder[0])
         node.left = self.buildTree(preorder[1 : mid + 1], inorder[:mid])
