@@ -1,11 +1,11 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
-        theSet = set()
+        seen = set()
 
         for num in nums:
-            if num in theSet:
+            if num in seen:
                 return True
             
-            theSet.add(num)
+            seen.add(num)
         
         return False
