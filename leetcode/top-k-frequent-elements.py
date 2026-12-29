@@ -1,8 +1,8 @@
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
-        hashmap = {}
         heap = []
         final = []
+        hashmap = {}
 
         for num in nums:
             if num not in hashmap:
@@ -10,12 +10,13 @@ class Solution:
             
             hashmap[num] += 1
         
-        for key, val in hashmap.items():
-            heappush(heap, [-val, key])
+        for key, value in hashmap.items():
+            heappush(heap, [-value, key])
         
         while k > 0:
+            _, val = heappop(heap)
+            final.append(val)
+            
             k -= 1
-            _, num = heappop(heap)
-            final.append(num)
         
         return final
