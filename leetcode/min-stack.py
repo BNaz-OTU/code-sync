@@ -7,18 +7,17 @@ class MinStack:
     def push(self, value: int) -> None:
         self.stack.append(value)
         
-        if (len(self.minStack) > 0):
-            n_val = min(value, self.minStack[-1])
-            self.minStack.append(n_val)
+        if len(self.minStack) > 0 and value > self.minStack[-1]:
+            lastVal = self.minStack[-1]
+            self.minStack.append(lastVal)
+        
         else:
             self.minStack.append(value)
-        
 
     def pop(self) -> None:
-        self.minStack.pop()
         self.stack.pop()
+        self.minStack.pop()
         
-
     def top(self) -> int:
         return self.stack[-1]
 
